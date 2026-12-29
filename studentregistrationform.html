@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            margin: auto;
+            width: 70%;
+            background-color: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid black;
+        }
+
+        th {
+            background-color: lightgray;
+        }
+
+        input, select, textarea {
+            padding: 7px;
+            width: 90%;
+            box-sizing: border-box;
+        }
+
+        .submit {
+            background-color: green;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .reset {
+            background-color: red;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #message {
+            text-align: center;
+            color: green;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Student Registration Form</h2>
+
+<form onsubmit="return registerStudent()">
+
+<table>
+
+<tr>
+    <th colspan="2">Personal Details</th>
+</tr>
+
+<tr>
+    <td>First Name</td>
+    <td><input type="text" required></td>
+</tr>
+
+<tr>
+    <td>Last Name</td>
+    <td><input type="text" required></td>
+</tr>
+
+<tr>
+    <td>Father's Name</td>
+    <td><input type="text" required></td>
+</tr>
+
+<tr>
+    <td>Email ID</td>
+    <td><input type="email" required></td>
+</tr>
+
+<tr>
+    <td>Phone Number</td>
+    <td><input type="tel" required></td>
+</tr>
+
+<tr>
+    <td>Date of Birth</td>
+    <td><input type="date" required></td>
+</tr>
+
+<tr>
+    <td>Aadhaar Number</td>
+    <td><input type="text" maxlength="12"></td>
+</tr>
+
+<tr>
+    <td>Gender</td>
+    <td>
+        <input type="radio" name="gender" value="Male" required> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+    </td>
+</tr>
+
+<tr>
+    <td>Address</td>
+    <td><textarea required></textarea></td>
+</tr>
+
+
+<!-- Account Details -->
+
+<tr>
+    <th colspan="2">Account Details</th>
+</tr>
+
+<tr>
+    <td>Password</td>
+    <td><input type="password" id="password" required></td>
+</tr>
+
+<tr>
+    <td>Re-enter Password</td>
+    <td><input type="password" id="confirmPassword" required></td>
+</tr>
+
+
+<!-- Academic Details -->
+
+<tr>
+    <th colspan="2">Academic Details</th>
+</tr>
+
+<tr>
+    <td>Roll Number</td>
+    <td><input type="text" required></td>
+</tr>
+
+<tr>
+    <td>College Name</td>
+    <td><input type="text" required></td>
+</tr>
+
+<tr>
+    <td>Course</td>
+    <td>
+        <select required>
+            <option value="">Select Course</option>
+            <option>B.Tech</option>
+            <option>B.Sc</option>
+            <option>BCA</option>
+            <option>B.Com</option>
+        </select>
+    </td>
+</tr>
+
+<tr>
+    <td>Specialization</td>
+    <td><input type="text"></td>
+</tr>
+
+<tr>
+    <td>10th Marks Percentage</td>
+    <td><input type="number" min="0" max="100"></td>
+</tr>
+
+<tr>
+    <td>Intermediate Marks Percentage</td>
+    <td><input type="number" min="0" max="100"></td>
+</tr>
+
+<tr>
+    <td>Current CGPA</td>
+    <td><input type="number" step="0.01"></td>
+</tr>
+
+<tr>
+    <td>Current SGPA</td>
+    <td><input type="number" step="0.01"></td>
+</tr>
+
+<tr>
+    <td>Any Backlogs</td>
+    <td>
+        <select>
+            <option>No</option>
+            <option>Yes</option>
+        </select>
+    </td>
+</tr>
+
+
+<!-- Internship Details -->
+
+<tr>
+    <th colspan="2">Internship Details</th>
+</tr>
+
+<tr>
+    <td>How Many Internships Have You Done?</td>
+    <td><input type="number" min="0"></td>
+</tr>
+
+<tr>
+    <td>Company Name</td>
+    <td><input type="text"></td>
+</tr>
+
+<tr>
+    <td>From Date</td>
+    <td><input type="date"></td>
+</tr>
+
+<tr>
+    <td>To Date</td>
+    <td><input type="date"></td>
+</tr>
+
+
+<!-- Upload Documents -->
+
+<tr>
+    <th colspan="2">Upload Documents</th>
+</tr>
+
+<tr>
+    <td>Upload Internship Certificate</td>
+    <td><input type="file"></td>
+</tr>
+
+<tr>
+    <td>Upload 10th Memo</td>
+    <td><input type="file"></td>
+</tr>
+
+<tr>
+    <td>Upload Intermediate Memo</td>
+    <td><input type="file"></td>
+</tr>
+
+<tr>
+    <td>Upload Previous Semester Memo</td>
+    <td><input type="file"></td>
+</tr>
+
+
+<!-- Submit and Reset -->
+
+<tr>
+    <td colspan="2" style="text-align:center;">
+
+        <button type="submit" class="submit">
+            Submit
+        </button>
+
+        <button type="reset" class="reset">
+            Reset
+        </button>
+
+    </td>
+</tr>
+
+</table>
+
+</form>
+
+<p id="message"></p>
+
+<script>
+
+function registerStudent() {
+
+    var password = document.getElementById("password").value;
+
+    var confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return false;
+    }
+
+    document.getElementById("message").innerHTML =
+    "Registration Successful!";
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>
